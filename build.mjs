@@ -42,7 +42,7 @@ ${[1, 2, 3].map(d => `<span class="row">${T('d' + d)}</span>` + S.map(s => `<but
 <ul class="vs">${list.map(v => card(v)).join('')}</ul><p class="none" hidden>${T('none')}</p></div>`
 }
 
-const nav = [['videos.html', 'nav_v'], ['index.html#matsuri', 'nav_f'], ['work.html', 'nav_w']]
+const nav = [['index.html', 'home'], ['videos.html', 'nav_v'], ['index.html#matsuri', 'nav_f'], ['work.html', 'nav_w']]
 const dict = JSON.stringify(Object.fromEntries(langs.map(([l], i) => [l, Object.fromEntries(Object.entries(t).map(([k, v]) => [k, v[i]]))]))).replace(/</g, '\\u003c')
 function page(path, { title, desc, body, img = 'yu.jpg', cls = '' }) {
   const up = path.includes('/') ? '../' : ''
@@ -51,12 +51,13 @@ function page(path, { title, desc, body, img = 'yu.jpg', cls = '' }) {
   fs.writeFileSync(new URL(path, out), fix(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">${site.proposal ? '<meta name="robots" content="noindex,nofollow">' : ''}<meta name="theme-color" content="#16213f">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">${url ? `<meta property="og:image" content="${url}img/${img}"><link rel="canonical" href="${url}${path === 'index.html' ? '' : path}">` : ''}<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="~/img/icon.jpg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"><link rel="stylesheet" href="~/style.css">
+<link rel="icon" href="~/img/icon.jpg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reggae+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"><link rel="stylesheet" href="~/style.css">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: '遠州祭りOffice', sameAs: [links.youtube, links.instagram, links.tiktok] })}</script></head>
-<body class="${cls}">${site.proposal ? `<p class="teian">${T('teian')}</p>` : ''}<header class="top"><a class="brand" href="~/index.html"><img src="~/img/icon.jpg" alt="" width="40" height="40">遠州祭りOffice</a><nav>${nav.map(([h, k]) => `<a href="~/${h}">${T(k)}</a>`).join('')}</nav><select id="lang" aria-label="Language">${langs.map(([l, n]) => `<option value="${l}">${n}</option>`).join('')}</select><a class="btn red sub" href="${links.subscribe}" ${ext}>${T('subscribe')}</a></header>
+<body class="${cls}">${site.proposal ? `<p class="teian">${T('teian')}</p>` : ''}<header class="top"><a class="brand" href="~/index.html"><img src="~/img/icon.jpg" alt="" width="40" height="40">遠州祭りOffice</a><select id="lang" aria-label="Language">${langs.map(([l, n]) => `<option value="${l}">${n}</option>`).join('')}</select></header>
+<nav class="tabs">${nav.map(([h, k]) => `<a href="~/${h}"${(k === 'nav_f' ? path.startsWith('matsuri') : h === path) ? ' aria-current="page"' : ''}>${T(k)}</a>`).join('')}</nav>
 <main>${body}</main>
 <footer><div class="wrap"><p class="brand">遠州祭りOffice</p><nav><a href="${links.youtube}" ${ext}>YouTube</a><a href="${links.instagram}" ${ext}>Instagram</a><a href="${links.tiktok}" ${ext}>TikTok</a><a href="${links.form}" ${ext}>${T('formlink')}</a><a href="~/work.html">${T('nav_w')}</a></nav><p>${T('rights')}</p></div></footer>
-<dialog id="player"><div class="fr"></div><p><a class="btn red" href="${links.subscribe}" ${ext}>${T('subscribe')}</a><a class="btn line" id="onyt" ${ext}>${T('onyt')}</a><button class="btn line" id="close">${T('close')}</button></p></dialog>
+<dialog id="player"><div class="fr"></div><p><a class="btn line" id="onyt" ${ext}>${T('onyt')}</a><button class="btn line" id="close">${T('close')}</button></p></dialog>
 <script type="application/json" id="dict">${dict}</script><script src="~/app.js"></script></body></html>`))
 }
 const total = site.counts.youtube + site.counts.instagram + site.counts.tiktok
@@ -65,25 +66,26 @@ const kinen = vids.filter(v => v.f === 'kinen')
 
 page('index.html', { title: '遠州祭りOffice｜森町・袋井・掛川の祭りと屋台の動画', desc: t.lead[0], cls: 'home', body: `
 <section class="hero">${['a', 'h', 'y', 'n'].map(s => `<img class="sky${s === 'y' ? ' on' : ''}" data-s="${s}" src="~/img/${{ a: 'asa', h: 'hiru', y: 'yu', n: 'yoru' }[s]}.jpg" alt="">`).join('')}
-<h1>${T('h1')}</h1><div class="say"><p>${T('lead')}</p><p class="acts"><a class="btn red" href="#jikoku">${T('find')}</a><a class="btn line" href="~/work.html">${T('ask')}</a></p></div>
+<h1>${T('h1')}</h1><div class="say"><p>${T('lead')}</p><p class="acts"><a class="btn red" href="#jikoku">${T('find')}</a><a class="btn line" href="${links.youtube}" ${ext}>${T('ch')}</a></p></div>
 <div class="when" role="group">${['a', 'h', 'y', 'n'].map(s => `<button data-s="${s}" aria-pressed="${s === 'y'}">${T(s)}</button>`).join('')}</div></section>
+<section class="miryoku"><h2>${T('mi_h')}</h2><ul>${[['0xfUMsnmHtA', 'asa', 'mi1'], ['wKzPpd2qdFg', 'neri', 'mi2'], ['8Bc4aI1SpGs', 'maiko', 'mi3'], ['HBazwTAKYoE', 'tenno', 'mi4']].map(([id, im, k]) => `<li><a href="https://www.youtube.com/watch?v=${id}" data-yt="${id}" ${ext}><img src="~/img/${im}.jpg" alt="" loading="lazy"><span><b>${T(k)}</b><small>${fname(F[V[id].f])} ${V[id].year}</small></span></a></li>`).join('')}</ul></section>
 <section class="wrap" id="jikoku"><h2>${T('tt_h')}</h2><p class="lede">${T('tt_p')}</p>${board({ list: vids, limit: 8 })}<p><a class="more" href="~/videos.html">${T('all_v')}</a></p></section>
 <section class="wrap" id="matsuri"><h2>${T('fest_h')}</h2><p class="lede">${T('fest_p')}</p><ol class="fests">${festivals.filter(f => f.m).map(f => `<li class="${f.id}"><a href="~/matsuri/${f.id}.html"><img src="~/img/${f.id}.jpg" alt="" loading="lazy" style="object-position:${f.pos || '50% 50%'}"><span class="tx"><b>${fname(f)}</b><small>${place(f.place, f.placeEn)}</small><time>${f.date}</time></span></a></li>`).join('')}</ol></section>
 <section class="fushime"><img src="~/img/kinen.jpg" alt="" loading="lazy"><div><h2>${T('k_h')}</h2><p>${T('k_p')}</p><ul>${kinen.map(v => `<li><a href="https://www.youtube.com/watch?v=${v.id}" data-yt="${v.id}" ${ext}>${esc(v.label)}</a></li>`).join('')}</ul><a class="btn red" href="~/work.html">${T('ask')}</a></div></section>
 <section class="wrap"><h2>${T('pop_h')}</h2><ul class="vs">${popular.map(([id, c]) => card(V[id], ` ・ ${c}回`)).join('')}</ul></section>
 <section class="ie"><div class="wrap"><div><h2>${T('ie_h')}</h2><p>${T('ie_p')}</p><ul class="shorts">${legoShorts.map(([id, l]) => `<li><a href="https://www.youtube.com/shorts/${id}" data-yt="${id}" data-tall ${ext}><img src="https://i.ytimg.com/vi/${id}/oardefault.jpg" alt="" loading="lazy"><b>${esc(l)}</b></a></li>`).join('')}</ul></div><img class="poster" src="~/img/poster.jpg" alt="令和八年 遠州家のまつりのポスター" loading="lazy"></div></section>
-<section class="wrap" id="ouen"><h2>${T('sup_h')}</h2><div class="sup"><a class="main" href="${links.subscribe}" ${ext}><h3>${T('subscribe')}</h3><p>${T('s1p')}</p></a><a href="~/work.html"><h3>${T('s2')}</h3><p>${T('s2p')}</p></a>${links.membership ? `<a href="${links.membership}" ${ext}><h3>${T('s3')}</h3><p>${T('s3p')}</p></a>` : `<div><h3>${T('s3')}</h3><p>${T('s3p')}</p><p class="soon">${T('soon')}</p></div>`}</div></section>` })
+<section class="ch"><img src="~/img/banner.jpg" alt="" loading="lazy"><div class="wrap"><h2>${T('ch_h')}</h2><ul>${[['YouTube', links.youtube, 'yt_p'], ['Instagram', links.instagram, 'ig_p'], ['TikTok', links.tiktok, 'tk_p']].map(([a, h, k]) => `<li><a href="${h}" ${ext}><b>${a}</b><span>${T(k)}</span></a></li>`).join('')}</ul></div></section>` })
 
 page('videos.html', { title: '動画一覧｜遠州祭りOffice', desc: '遠州の祭りの動画を、祭り・年・日・時間帯からさがせます。', body: `<section class="wrap first"><h1 class="pt">${T('tt_h')}</h1><p class="lede">${T('tt_p')}</p>${board({ list: vids })}</section>` })
 
 for (const f of festivals) {
   const list = vids.filter(v => v.f === f.id), sp = sponsors[f.id]
   page(`matsuri/${f.id}.html`, { img: f.id + '.jpg', title: `${f.ja}（${f.place}）の動画と屋台｜遠州祭りOffice`, desc: `${f.place}の${f.ja}。${f.date ? f.date + 'の記録など、' : ''}動画${list.length}本を掲載しています。`, body: `
-<section class="fhero"><img src="~/img/${f.id}.jpg" alt="" style="object-position:${f.pos || '50% 50%'}"><div class="wrap"><h1>${fname(f)}</h1><p>${place(f.place, f.placeEn)}${f.date ? `<time>${f.date}</time>` : ''}</p></div></section>
+<section class="fhero"><img src="~/img/${f.id}.jpg" alt="" style="object-position:${f.pos || '50% 50%'}"><div class="wrap"><h1 style="--n:${f.ja.length}">${fname(f)}</h1><p>${place(f.place, f.placeEn)}${f.date ? `<time>${f.date}</time>` : ''}</p></div></section>
 <section class="wrap">${list.some(v => v.slot && v.day > 0) ? `<h2>${T('tt_h')}</h2><p class="lede">${T('tt_p')}</p>${board({ fest: f.id, list })}` : `<h2>${T('nav_v')}</h2><ul class="vs">${list.map(v => card(v)).join('')}</ul>`}</section>
 ${f.yatai.length ? `<section class="wrap"><h2>${T('yatai_h')}</h2><p class="lede">${T('yatai_p')}</p><ul class="yatai">${f.yatai.map(([a, b]) => `<li><b>${a}</b><small>${b}</small></li>`).join('')}</ul></section>` : ''}
-<section class="wrap"><div class="spon">${sp ? `<a href="${esc(sp.url)}" target="_blank" rel="sponsored noopener"><small>PR</small><h3>${esc(sp.name)}</h3><p>${esc(sp.text)}</p></a>` : `<div><h3>${T(f.id === 'kinen' ? 'w_a' : 'sp')}</h3><p>${T(f.id === 'kinen' ? 'w_ap' : 'sp_p')}</p></div><a class="btn red" href="~/work.html">${T(f.id === 'kinen' ? 'ask' : 'sp_c')}</a>`}</div></section>
-<section class="wrap"><nav class="others">${festivals.filter(x => x !== f).map(x => `<a href="~/matsuri/${x.id}.html">${fname(x)}</a>`).join('')}</nav></section>` })
+${sp ? `<section class="wrap"><div class="spon"><a href="${esc(sp.url)}" target="_blank" rel="sponsored noopener"><small>PR</small><h3>${esc(sp.name)}</h3><p>${esc(sp.text)}</p></a></div></section>` : ''}
+<section class="wrap"><nav class="others">${festivals.filter(x => x !== f).map(x => `<a href="~/matsuri/${x.id}.html">${fname(x)}</a>`).join('')}</nav><p class="quiet"><a href="~/work.html">${T(f.id === 'kinen' ? 'ask' : 'sp_c')}</a></p></section>` })
 }
 
 const kinds = ['w_a', 'w_b', 'w_c']

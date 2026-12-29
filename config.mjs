@@ -7,14 +7,12 @@ export const site = {
 }
 export const links = {
   youtube: 'https://www.youtube.com/@ensyu_matsuri.office',
-  subscribe: 'https://www.youtube.com/@ensyu_matsuri.office?sub_confirmation=1',
   instagram: 'https://www.instagram.com/ensyu_matsuri.office/',
   dm: 'https://ig.me/m/ensyu_matsuri.office',
   tiktok: 'https://www.tiktok.com/@ensyu_matsuri.office',
   form: 'https://forms.gle/aevjzAb7evf3NSer7',
-  membership: '',     // 会員・グッズ販売のURL。空の間は「準備中」と表示
 }
-// 協賛が決まったら祭りごとに入れる。空の間は募集の案内を表示
+// 協賛が決まったら祭りごとに入れる。空の間は相談ページへの小さなリンクだけを表示
 // 例: mori: { name: '○○商店', url: 'https://…', text: '森町で創業○年' }
 export const sponsors = {}
 
