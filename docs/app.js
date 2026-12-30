@@ -117,7 +117,7 @@ dlg.onclose = () => $('.fr').replaceChildren()
 // お問い合わせ文（どこにも送信しない）
 const req = $('#req')
 if (req) {
-  const make = () => { const v = Object.fromEntries(new FormData(req)); return `遠州祭りOffice様\n${v.kind}について連絡しました。\n\nお名前：${v.name}${v.when ? `\n動画・祭りの名前：${v.when}` : ''}\n内容：${v.body}` }
+  const make = () => { const v = Object.fromEntries(new FormData(req)); return `遠州祭りOffice様\n\nお問い合わせの種類：${v.kind}\nお名前：${v.name}${v.when ? `\n動画・祭りの名前：${v.when}` : ''}\n内容：${v.body}` }
   const draw = () => { $('#msg').textContent = make() }
   req.oninput = draw; req.onsubmit = e => e.preventDefault(); draw()
   $('#copy').onclick = async () => {
