@@ -1,5 +1,15 @@
 # 遠州祭りOffice 公式HP
 
+## [▶ ホームページを開く](https://oga-0923.github.io/ensyu-matsuri-hp/)
+
+画像を押しても開きます。
+
+<a href="https://oga-0923.github.io/ensyu-matsuri-hp/"><img src="readme/pc.jpg" alt="パソコンで見たトップページ" width="72%"></a> <a href="https://oga-0923.github.io/ensyu-matsuri-hp/"><img src="readme/sp.jpg" alt="スマホで見たトップページ" width="22%"></a>
+
+[動画](https://oga-0923.github.io/ensyu-matsuri-hp/videos.html) ・ [祭り（森の祭り）](https://oga-0923.github.io/ensyu-matsuri-hp/matsuri/mori.html) ・ [撮影・協賛](https://oga-0923.github.io/ensyu-matsuri-hp/work.html)
+
+## 編集のしかた
+
 `node build.mjs` で `docs/` に出力（依存パッケージなし）。
 
 - `config.mjs` … リンク、フォロワー数、祭りの情報、協賛
