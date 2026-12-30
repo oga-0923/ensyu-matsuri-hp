@@ -58,10 +58,10 @@ $('#close').onclick = () => dlg.close()
 dlg.onclick = e => { if (e.target === dlg) dlg.close() }
 dlg.onclose = () => $('.fr').replaceChildren()
 
-// 相談文（どこにも送信しない）
+// お問い合わせ文（どこにも送信しない）
 const req = $('#req')
 if (req) {
-  const make = () => { const v = Object.fromEntries(new FormData(req)); return `遠州祭りOffice様\n${v.kind}について相談です。\n\nお名前・団体名：${v.name}\n祭りの名前・日にち：${v.when}\n内容：${v.body}` }
+  const make = () => { const v = Object.fromEntries(new FormData(req)); return `遠州祭りOffice様\n${v.kind}について連絡しました。\n\nお名前：${v.name}${v.when ? `\n動画・祭りの名前：${v.when}` : ''}\n内容：${v.body}` }
   const draw = () => { $('#msg').textContent = make() }
   req.oninput = draw; req.onsubmit = e => e.preventDefault(); draw()
   $('#copy').onclick = async () => {

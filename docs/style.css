@@ -1,9 +1,9 @@
 /* 藍=法被 / 紅=提灯の帯 / 灯=提灯のあかり / 白=紙垂 */
-:root{--ai:#16213f;--ai2:#22315a;--beni:#c3141b;--akari:#ffd680;--kumo:#eaeff6;--sen:#c9d2e0;--fude:"Reggae One","Hiragino Sans",sans-serif;--g:clamp(16px,4vw,48px)}
+:root{--ai:#16213f;--ai2:#22315a;--beni:#c3141b;--akari:#ffd680;--kumo:#eaeff6;--sen:#c9d2e0;--fude:"Yuji Syuku","Hiragino Mincho ProN",serif;--g:clamp(16px,4vw,48px)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding:8px 0 80px}
 body{margin:0;background:#fff;color:var(--ai);font:500 16px/1.8 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}a{color:inherit}ul,ol,dl,dd{margin:0;padding:0;list-style:none}h1,h2,h3,p{margin:0}
-h1,h2{font-family:var(--fude);font-weight:400;line-height:1.3;text-wrap:balance}h1,h2,.tx b,.yatai b,.row{-webkit-text-stroke:.022em currentColor}h2{font-size:clamp(36px,6vw,76px);line-height:1.22}h3{font-size:20px;line-height:1.5}
+h1,h2{font-family:var(--fude);font-weight:400;line-height:1.3;text-wrap:balance}h1,h2,.tx b{-webkit-text-stroke:.045em currentColor;paint-order:stroke fill}.yatai b,.row{-webkit-text-stroke:.03em currentColor}h2{font-size:clamp(36px,6vw,76px);line-height:1.22}h3{font-size:20px;line-height:1.5}
 :lang(ja) h1,:lang(ja) h2{word-break:auto-phrase}
 :focus-visible{outline:3px solid var(--akari);outline-offset:2px;box-shadow:0 0 0 6px var(--ai)}
 [hidden]{display:none!important}
@@ -13,7 +13,7 @@ h1,h2{font-family:var(--fude);font-weight:400;line-height:1.3;text-wrap:balance}
 .red{background:var(--beni);color:#fff}.red:hover{background:#9f0d13}.line{border-color:currentColor}.line:hover{background:rgba(127,140,170,.25)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.more{font-weight:700;display:inline-block;margin-top:28px;padding-block:8px}
 .top{justify-content:space-between;display:flex;align-items:center;gap:20px;padding:8px var(--g);background:var(--ai);color:#fff;border-bottom:4px solid var(--beni)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;white-space:nowrap}.brand img{border-radius:50%}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;white-space:nowrap}.brand>img:first-child:not(.moji){border-radius:50%}.brand .moji{width:auto;height:36px}.brand span{font:400 25px/1 var(--fude);-webkit-text-stroke:.045em currentColor}.brand i{font:700 .8em/1 "Zen Kaku Gothic New",sans-serif;-webkit-text-stroke:0;margin-inline-start:3px}footer .brand .moji{height:64px}footer .brand span{font-size:42px}.brand{direction:ltr;gap:8px}
 .tabs{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:center;background:var(--ai);border-top:4px solid var(--beni);padding-bottom:env(safe-area-inset-bottom)}
 .tabs a{flex:0 1 210px;display:grid;place-items:center;text-align:center;min-height:60px;padding:6px 8px;color:#fff;text-decoration:none;font-weight:700;font-size:18px;line-height:1.25}.tabs a:hover{background:var(--ai2)}.tabs a[aria-current]{background:var(--beni)}
 select,input,textarea{font:inherit;color:var(--ai);background:#fff;border:1.5px solid #8390a8;border-radius:6px;padding:9px 12px;min-height:46px;max-width:100%}
@@ -58,19 +58,19 @@ html:not([lang=ja]):not([lang^=zh]) .hero h1{writing-mode:horizontal-tb;right:au
 .yatai{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 24px;margin-top:24px}.yatai li{border-bottom:1px solid var(--sen);padding:12px 0;line-height:1.4}.yatai b{display:block;font:400 25px/1.3 var(--fude)}.yatai small{font-size:15px}
 .spon{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(22px,3vw,36px);background:var(--kumo);border-inline-start:6px solid var(--beni)}.spon>a:not(.btn){text-decoration:none}.others{display:flex;flex-wrap:wrap;gap:4px 24px}.others a{padding-block:8px;font-weight:700}
 .jobs{display:grid;gap:clamp(32px,5vw,64px)}.jobs article{display:grid;grid-template-columns:5fr 6fr;gap:clamp(20px,5vw,64px);align-items:center}.jobs article:nth-child(2){grid-template-columns:6fr 5fr}.jobs article:nth-child(2) img{order:1}.jobs img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}.jobs h2{font-size:clamp(30px,4vw,50px)}.jobs p{margin-top:12px;font-size:17px}
-.nums{background:var(--ai);color:#fff;padding-block:clamp(40px,6vw,72px)}.nums dl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-block:24px 18px}.nums dd{font:700 clamp(34px,6vw,72px)/1.2 "Zen Kaku Gothic New",sans-serif;color:var(--akari);font-variant-numeric:tabular-nums}
 .ask{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,5vw,72px)}.ask p{margin-top:12px}.ask form{display:grid;gap:16px}.ask label{display:grid;gap:4px;font-weight:700}.ask input,.ask select,.ask textarea{font-weight:500;width:100%}#msg{margin:0;padding:16px;background:var(--kumo);border-radius:6px;font:500 15px/1.8 "Zen Kaku Gothic New",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}.ask .acts{margin-top:0}
 footer{background:var(--ai);color:#fff;padding-block:40px calc(100px + env(safe-area-inset-bottom));border-top:6px solid var(--beni)}footer .wrap{display:grid;gap:14px}footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer nav a{padding-block:8px}.spon+footer{border:0}
 dialog{border:0;padding:0;background:var(--ai);color:#fff;width:min(1100px,94vw);border-radius:8px}dialog::backdrop{background:rgba(8,12,26,.86)}.fr{aspect-ratio:16/9;background:#000}.fr iframe{width:100%;height:100%;border:0;display:block}dialog p{display:flex;flex-wrap:wrap;gap:10px;padding:14px}.tall{width:min(400px,94vw)}.tall .fr{aspect-ratio:9/16;max-height:72vh;margin-inline:auto}
 
 @media(max-width:900px){.fests li,.fests .mikumano,.fests .hamamatsu{grid-column:span 3;min-height:230px}.fests .mikumano{grid-column:1/-1}.fushime,.ie .wrap,.ask{grid-template-columns:1fr}.fushime>img{height:300px}.poster{max-width:320px;margin-inline:auto}}
-@media(max-width:600px){.brand{font-size:18px}.brand img{width:34px;height:34px}.top{padding-inline:12px}
+@media(max-width:600px){.brand{font-size:18px}.brand>img:first-child:not(.moji){width:34px;height:34px}.top .brand .moji{height:31px}.top .brand span{font-size:22px}.top{padding-inline:12px}
 .hero{height:calc(100svh - 128px);min-height:560px}.sky{object-position:28% 50%}.hero h1{top:24px;right:18px;font-size:clamp(46px,15vw,62px)}.say{bottom:84px;font-size:16px}.say .btn{padding-inline:16px;flex:1}.when{bottom:18px;inset-inline:var(--g)}.when button{flex:1;padding-inline:4px}
 .row{padding-inline-end:10px}.cell{padding:10px 2px}.col{padding-inline:2px;font-size:14px}
-.vs{grid-template-columns:1fr 1fr;gap:20px 12px}.v b{font-size:15px}.fests li:not(.x){grid-column:1/-1}.shorts{grid-template-columns:1fr 1fr}.spon{flex-direction:column;align-items:flex-start}.jobs article,.jobs article:nth-child(2){grid-template-columns:1fr}.jobs article:nth-child(2) img{order:0}.nums dl{grid-template-columns:1fr;gap:12px}.fhero time{display:block;margin:0}}
+.vs{grid-template-columns:1fr 1fr;gap:20px 12px}.v b{font-size:15px}.fests li:not(.x){grid-column:1/-1}.shorts{grid-template-columns:1fr 1fr}.spon{flex-direction:column;align-items:flex-start}.jobs article,.jobs article:nth-child(2){grid-template-columns:1fr}.jobs article:nth-child(2) img{order:0}.fhero time{display:block;margin:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* 筆書体は日本語と中国語だけ。欧文・数字は読み違えやすいので使わない */
+html[lang^=zh]{--fude:"Ma Shan Zheng","Yuji Syuku",serif}
 html:not([lang=ja]):not([lang^=zh]){--fude:"Zen Kaku Gothic New",system-ui,sans-serif}
 html:not([lang=ja]):not([lang^=zh]) :is(h1,h2,.row,.tx b){font-weight:700}
 .teian{background:var(--akari);color:var(--ai);text-align:center;font-weight:700;font-size:14px;line-height:1.5;padding:6px 12px}
@@ -78,7 +78,7 @@ html:not([lang=ja]):not([lang^=zh]) :is(h1,h2,.row,.tx b){font-weight:700}
 /* 見どころ */
 .miryoku{background:var(--beni);color:#fff;padding:clamp(40px,6vw,80px) var(--g)}.miryoku h2{font-size:clamp(46px,10vw,136px);line-height:1.1;margin-bottom:clamp(24px,4vw,44px)}
 .miryoku ul{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.miryoku a{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--ai);text-decoration:none}.miryoku img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.miryoku a:hover img{transform:scale(1.04)}
-.miryoku a>span{position:absolute;inset:auto 0 0;padding:80px 20px 14px;background:linear-gradient(transparent,rgba(12,18,38,.92))}.miryoku b{display:block;font:400 clamp(24px,3.1vw,44px)/1.25 var(--fude);-webkit-text-stroke:.02em currentColor}.miryoku small{font-size:15px}
+.miryoku a>span{position:absolute;inset:auto 0 0;padding:80px 20px 14px;background:linear-gradient(transparent,rgba(12,18,38,.92))}.miryoku b{display:block;font:400 clamp(24px,3.1vw,44px)/1.25 var(--fude);-webkit-text-stroke:.045em currentColor}.miryoku small{font-size:15px}
 /* チャンネルへ */
 .ch{position:relative;background:var(--ai);color:#fff;overflow:hidden}.ch>img{width:100%;height:clamp(150px,24vw,340px);object-fit:cover;object-position:60% 50%}.ch .wrap{padding-block:clamp(32px,5vw,64px)}.ch h2{font-size:clamp(44px,8vw,108px);line-height:1.12}
 .ch ul{margin-top:28px;border-top:1px solid #45557f}.ch li{border-bottom:1px solid #45557f}.ch li a{display:grid;grid-template-columns:minmax(120px,240px) 1fr;gap:4px 24px;align-items:baseline;padding:16px 0;text-decoration:none}.ch li b{font-size:24px;line-height:1.4}.ch li a:hover{color:var(--akari)}
@@ -94,3 +94,14 @@ html:is([lang=ja],[lang^=zh]) .fhero h1[style]{font-size:min(clamp(46px,9.4vw,12
 @media(max-width:900px){.hero,.home .hero{display:flex;flex-direction:column;height:auto;min-height:calc(100svh - 156px);padding:16px var(--g) 18px}
 .hero h1,html:not([lang=ja]):not([lang^=zh]) .hero h1{position:relative;inset:auto;top:auto;right:auto;align-self:flex-end;margin:0 0 auto;max-width:100%}
 .say,.when{position:relative;inset:auto;bottom:auto}.say{margin-top:20px;max-width:none}.when{margin-top:14px}.when button{flex:1}}
+html:not([lang=ja]):not([lang^=zh]) :is(h1,h2,.row,.tx b,.miryoku b){-webkit-text-stroke:0}
+html:not([lang=ja]):not([lang^=zh]) .brand span{font-family:"Yuji Syuku",serif}
+/* 毛筆の字間を詰める。縦書きの見出しが下のボタンにかからない高さにする */
+html:is([lang=ja],[lang^=zh]) :is(h1,h2,.tx b,.miryoku b){letter-spacing:-.05em}
+.brand span{letter-spacing:-.06em}.brand i{letter-spacing:0;margin-inline-start:6px}
+@media(min-width:901px){html:is([lang=ja],[lang^=zh]) .hero h1{letter-spacing:-.07em;font-size:clamp(48px,min(8.4vw,(min(100svh - 132px,820px) - 170px)/7.2),104px)}}
+/* 見出しは句読点で改行する */
+html[lang=ja] :is(h1,h2){word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:600px){html[lang=ja] .fhero.work h1{font-size:min(46px,10.4vw)}.top{gap:10px}.top .brand{gap:6px}}
+@media(max-width:380px){.top .brand .moji{height:27px}.top .brand span{font-size:19px}}
+@media(max-width:600px){.fhero p{font-size:16px;text-wrap:balance}}

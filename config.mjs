@@ -2,8 +2,7 @@
 export const site = {
   proposal: true,     // 提案用の帯とnoindex。正式公開のときに false
   url: 'https://oga-0923.github.io/ensyu-matsuri-hp/', // 公開URL（決まったら入れる。OGP画像とcanonicalに使う）
-  asOf: '2026.12.29', // 下の数字を確認した日
-  counts: { youtube: 1220, instagram: 2143, tiktok: 1054, views: 923624, videos: 358 },
+  asOf: '2026.12.29', // 再生回数を確認した日
 }
 export const links = {
   youtube: 'https://www.youtube.com/@ensyu_matsuri.office',
@@ -12,7 +11,7 @@ export const links = {
   tiktok: 'https://www.tiktok.com/@ensyu_matsuri.office',
   form: 'https://forms.gle/aevjzAb7evf3NSer7',
 }
-// 協賛が決まったら祭りごとに入れる。空の間は相談ページへの小さなリンクだけを表示
+// 協賛が決まったら祭りごとに入れる。空の間は何も表示しない
 // 例: mori: { name: '○○商店', url: 'https://…', text: '森町で創業○年' }
 export const sponsors = {}
 
