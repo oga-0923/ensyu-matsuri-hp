@@ -33,7 +33,7 @@ export const festivals = [
     yatai: y('豊照社(坊中) 浮宮社(東貝塚) 荒神社(長江) 八幡車(新貝) 宮前社(鍬影) 八王子社(稗原)') },
   { id: 'kone', ja: '許禰神社例祭', en: 'Mikura Festival', place: '森町 三倉', placeEn: 'Mikura, Mori', m: 10, date: '2026.10.24–25',
     yatai: y('共盛社(三倉) 西宮社(中村) 昭運社(黒田)') },
-  { id: 'mori', ja: '遠州森のまつり', en: 'Mori Festival', place: '森町', placeEn: 'Mori', m: 11, date: '2026.11.6–8',
+  { id: 'mori', ja: '遠州森のまつり', en: 'Mori Festival', place: '森町', placeEn: 'Mori', m: 11, date: '2026.11.6–8', card: 'mori-card', cardPos: '50% 24%',
     yatai: y('凱生社(天宮) 谷本社(城下) 慶雲社(向天方) 睦栄社(戸綿) 湧水社(南町) 桑水社(下宿) 明開社(明治町) 沿海社(川原町) 藤雲社(栄町) 北街社(新町) 比雲社(仲横町) 鳳雲社(大門) 龍生社(西幸町)') },
   { id: 'kinen', ja: '記念曳き廻し', en: 'Commemorative parades', place: '落慶・新調・周年', placeEn: 'New floats & anniversaries', m: 0, date: '', yatai: [] },
 ]
