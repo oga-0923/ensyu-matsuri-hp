@@ -1,45 +1,45 @@
 # トップのスライドショー。上から順に表示（朝→夜）。写真は src/img/s/番号.jpg（大） 番号m.jpg（中） 番号t.jpg（小）
-# 番号 | 日本語の説明 | 英語の説明（わからないものは空のまま）
+# 番号 | 日本語の説明 | 英語の説明（祭りの名前は書かない。屋台や人形の名前だけ。なければ空のまま）
 13 | 大太鼓と力士の彫刻 | Great drum and carved wrestler
 14 | 泉龍車 | Senryusha float
 15 | 鳳凰車 | Hoosha float
 36 | しめ縄と彫刻 | Sacred rope and carvings
-16 | |
+16 |  | 
 17 | 人形「吉原雀」 | Dolls: Yoshiwara Suzume
 38 | 落慶の提灯 | Lanterns for a new float
-32 | 凱生社 遠州森のまつり | Gaiseisha, Mori Festival
-31 | 遠州森のまつり | Mori Festival
-23 | 瑞川閣 事任八幡宮例大祭 | Zuisenkaku, Kotonomama Hachimangu Festival
-22 | 事任八幡宮例大祭 | Kotonomama Hachimangu Festival
-21 | 明倫會 事任八幡宮例大祭 | Meirinkai, Kotonomama Hachimangu Festival
+32 | 凱生社 | Gaiseisha
+31 |  | 
+23 | 瑞川閣 | Zuisenkaku
+22 |  | 
+21 | 明倫會 | Meirinkai
 41 | 人形「神田祭」と「太田道灌」 | Dolls: Kanda Matsuri and Ota Dokan
 08 | 人形「関の扉」 | Dolls: Seki no To
 30 | 人形「東文章」 | Dolls: Azuma Bunsho
 12 | 彫刻と飾り金具 | Carvings and gilt fittings
 09 | 日之出町 | Hinodecho
-25 | |
+25 |  | 
 34 | 柳町 | Yanagimachi
-35 | |
-39 | 本町 事任八幡宮例大祭 | Honmachi, Kotonomama Hachimangu Festival
-37 | |
-11 | 久努村會 | Kuno-mura Festival
-01 | 明開社 遠州森のまつり | Meikaisha, Mori Festival
-02 | 慶雲社と龍生社 遠州森のまつり | Keiunsha and Ryuseisha, Mori Festival
-03 | |
-43 | 明開社 遠州森のまつり | Meikaisha, Mori Festival
-04 | 明開社 遠州森のまつり | Meikaisha, Mori Festival
-29 | 凱生社 遠州森のまつり | Gaiseisha, Mori Festival
+35 |  | 
+39 | 本町 | Honmachi
+37 |  | 
+11 |  | 
+01 | 明開社 | Meikaisha
+02 | 慶雲社と龍生社 | Keiunsha and Ryuseisha
+03 |  | 
+43 | 明開社 | Meikaisha
+04 | 明開社 | Meikaisha
+29 | 凱生社 | Gaiseisha
 20 | 人形「石川五右衛門」 | Dolls: Ishikawa Goemon
 10 | 人形「藤枝梅安」 | Dolls: Fujieda Baian
-19 | |
+19 |  | 
 18 | 磐田市 | Iwata
-26 | か組 浜松まつり | Ka-gumi, Hamamatsu Festival
-27 | 三熊野神社大祭 | Mikumano Shrine Festival
-42 | ろ組 三熊野神社大祭 | Ro-gumi, Mikumano Shrine Festival
-28 | |
-07 | 共盛社 許禰神社例祭 | Kyoseisha, Mikura Festival
-33 | 共盛社 許禰神社例祭 | Kyoseisha, Mikura Festival
-05 | レゴの凱生社 遠州家のまつり | LEGO Gaiseisha, Enshu Home Festival
-06 | 遠州家のまつり | Enshu Home Festival
-24 | 山名神社天王祭 | Yamana Shrine Tenno Festival
-40 | 山名神社天王祭 | Yamana Shrine Tenno Festival
+26 | か組 | Ka-gumi
+27 |  | 
+42 | ろ組 | Ro-gumi
+28 |  | 
+07 | 共盛社 | Kyoseisha
+33 | 共盛社 | Kyoseisha
+05 | レゴの凱生社 | LEGO Gaiseisha
+06 |  | 
+24 |  | 
+40 |  | 
