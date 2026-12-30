@@ -101,7 +101,7 @@ html:not([lang=ja]) .brand span{font-family:Kouzan,"Yuji Syuku",serif}
 /* 毛筆の字間を詰める。縦書きの見出しが下のボタンにかからない高さにする */
 html:is([lang=ja],[lang^=zh]) :is(h1,h2,.tx b,.miryoku b){letter-spacing:-.05em}
 .brand span{letter-spacing:-.06em}.brand i{letter-spacing:0;margin-inline-start:6px}
-@media(min-width:901px){html:is([lang=ja],[lang^=zh]) .hero h1{letter-spacing:-.07em;font-size:clamp(48px,min(8.4vw,(min(100svh - 132px,820px) - 170px)/7.2),104px)}}
+@media(min-width:901px){html:is([lang=ja],[lang^=zh]) .hero h1{letter-spacing:-.07em;font-size:clamp(48px,min(8.4vw,(min(100svh - 132px,820px) - 170px)/7.4),104px)}}
 /* 見出しは句読点で改行する */
 html[lang=ja] :is(h1,h2){word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:600px){html[lang=ja] .fhero.work h1{font-size:min(46px,10.4vw)}.top{gap:10px}.top .brand{gap:6px}}
@@ -109,12 +109,14 @@ html[lang=ja] :is(h1,h2){word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:600px){.fhero p{font-size:16px;text-wrap:balance}}
 /* 写真のスライドショー。縦の写真も切らずに見せ、余白は同じ写真をぼかして埋める */
 .shashin{background:#0b1020;color:#fff;padding-block:clamp(40px,6vw,80px) clamp(28px,4vw,48px)}.shashin h2{font-size:clamp(46px,9vw,120px);line-height:1.12;padding-inline:var(--g);margin-bottom:clamp(20px,3vw,36px)}
-.stage{position:relative;height:clamp(420px,calc(100svh - 250px),900px);overflow:hidden;touch-action:pan-y}
-.ph{position:absolute;inset:0;opacity:0;transition:opacity .9s}.ph.on{opacity:1}.ph img{position:absolute;inset:0;width:100%;height:100%}.ph .bg{object-fit:cover;filter:blur(28px) brightness(.45);transform:scale(1.15)}.ph .fg{object-fit:contain}
+.stage{position:relative;height:clamp(420px,calc(100svh - 250px),900px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.stage img{pointer-events:none}.held{position:absolute;z-index:2;top:16px;inset-inline-end:16px;padding:6px 14px;border-radius:6px;background:rgba(11,16,32,.85);font-weight:700;font-size:15px;opacity:0}.still .held{opacity:1}
+.ph{position:absolute;inset:0;opacity:0;transition:opacity 0s .5s}.ph.on{opacity:1;z-index:1;transition:opacity .5s linear}.ph img{position:absolute;inset:0;width:100%;height:100%}.ph .bg{object-fit:cover;filter:blur(28px) brightness(.45);transform:scale(1.15)}.ph .fg{object-fit:contain}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;padding:14px var(--g)}.cap{display:flex;align-items:baseline;gap:16px;min-height:1.8em}.cap b{font-size:20px;line-height:1.4}.cap b:empty{display:none}.cap span{color:var(--akari);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.cap i{font-style:normal}
-.ctl{display:flex;gap:10px;flex:none}.ctl .btn{min-width:7em}
+.hint{font-size:15px;line-height:1.5}
 .strip{position:relative;display:flex;gap:6px;overflow-x:auto;padding:4px var(--g) 12px;scrollbar-width:thin;scrollbar-color:#45557f transparent}.strip a{flex:none;width:96px;height:68px;border-radius:4px;overflow:hidden;opacity:.55;transition:opacity .2s}.strip img{width:100%;height:100%;object-fit:cover}.strip a:hover{opacity:1}.strip a[aria-current]{opacity:1;outline:3px solid var(--akari);outline-offset:1px}
-@media(max-width:700px){.stage{height:min(118vw,calc(100svh - 230px));min-height:320px}.bar{display:block}.cap{justify-content:space-between}.cap b{font-size:17px}.ctl{margin-top:10px}.ctl .btn{flex:1;min-width:0;padding-inline:6px;font-size:15px}.strip a{width:76px;height:56px}}
+@media(max-width:700px){.stage{height:min(118vw,calc(100svh - 230px));min-height:320px}.bar{display:block}.cap{justify-content:space-between}.cap b{font-size:17px}.hint{margin-top:4px;font-size:14px}.strip a{width:76px;height:56px}}
 html:not([lang=ja]):not([lang^=zh]) .shashin h2{font-size:clamp(34px,6vw,84px)}
 /* 衡山毛筆フォントは字のまわりの余白が広いので詰める */
 html[lang=ja] :is(h1,h2,.tx b,.miryoku b,.yatai b,.row){letter-spacing:-.13em}html[lang=ja] .hero h1{letter-spacing:-.09em}.brand span{letter-spacing:-.13em}.brand i{letter-spacing:0}
+/* 日本語の見出しは、いちばん長い行が必ず1行に収まる大きさにする */
+html[lang=ja] :is(h2,.pt)[style]{font-size:min(var(--fs,clamp(36px,6vw,76px)),calc((100vw - 2*var(--g))/var(--n)*1.1))}.shashin h2,.miryoku h2{--fs:clamp(46px,8.4vw,116px)}.ch h2{--fs:clamp(44px,7.6vw,104px)}.fushime h2,.ie h2,.ask h2{--fs:clamp(36px,4.2vw,62px)}.jobs h2{--fs:clamp(30px,3.7vw,50px)}

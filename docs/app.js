@@ -41,38 +41,60 @@ $$('.when button').forEach(b => b.onclick = () => {
   $$('.sky').forEach(i => i.classList.toggle('on', i.dataset.s === b.dataset.s))
 })
 
-// 写真のスライドショー。見えている間だけ自動で進む
+// 写真のスライドショー。2秒見せて0.5秒で切り替える（フェードの長さは style.css の .ph）。見えている間だけ進む
 const show = $('.shashin')
 if (show) {
-  const links = $$('.strip a', show), strip = $('.strip', show), stage = $('.stage', show), cap = $('.cap b', show), play = $('[data-play]', show)
-  let layers = $$('.ph', show), n = 0, req = 0, timer, seen = false, on = !matchMedia('(prefers-reduced-motion:reduce)').matches
+  const STAY = 2000, FADE = 500, HOLD = 300
+  const links = $$('.strip a', show), strip = $('.strip', show), stage = $('.stage', show), cap = $('.cap b', show)
+  let layers = $$('.ph', show), n = 0, req = 0, timer, seen = false, on = !matchMedia('(prefers-reduced-motion:reduce)').matches, down = null, holdT
   const set = (img, id) => { img.sizes = '100vw'; img.srcset = `img/s/${id}m.jpg 900w, img/s/${id}.jpg 1600w`; img.src = `img/s/${id}.jpg` }
-  const wait = () => { clearTimeout(timer); if (on && seen && !document.hidden) timer = setTimeout(() => go(n + 1), 4500) }
+  const load = async k => { const im = new Image(); set(im, links[(k + links.length) % links.length].dataset.n); try { await im.decode() } catch {} }
+  const wait = (ms = STAY) => { clearTimeout(timer); if (on && seen && !down && !document.hidden) timer = setTimeout(() => go(n + 1), ms) }
   const go = async to => {
     clearTimeout(timer)
-    const my = ++req, k = (to + links.length) % links.length, a = links[k], [cur, nxt] = layers, fg = $('.fg', nxt)
-    n = k
+    const my = ++req, k = (to + links.length) % links.length, a = links[k]
+    await load(k)
+    if (my !== req) return
+    const [cur, nxt] = layers, fg = $('.fg', nxt)
     fg.loading = 'eager'; set(fg, a.dataset.n); $('.bg', nxt).src = `img/s/${a.dataset.n}t.jpg`
     try { await fg.decode() } catch {}
     if (my !== req) return
+    n = k
     fg.alt = a.dataset.cj; cur.classList.remove('on'); nxt.classList.add('on'); layers = [nxt, cur]
     cap.dataset.ja = a.dataset.cj; cap.dataset.en = a.dataset.ce; cap.textContent = lang === 'ja' || lang === 'zh' ? a.dataset.cj : a.dataset.ce
     $('.cap i', show).textContent = k + 1
     links.forEach(l => l.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true')
     strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' })
-    set(new Image(), links[(k + 1) % links.length].dataset.n)
-    wait()
+    load(k + 1)
+    wait(FADE + STAY)
   }
-  const label = () => { const s = $('span', play); s.dataset.i = on ? 'sh_stop' : 'sh_play'; s.textContent = D[lang][s.dataset.i] }
-  play.onclick = () => { on = !on; label(); wait() }
-  $$('[data-go]', show).forEach(b => b.onclick = () => go(n + +b.dataset.go))
   links.forEach((a, i) => a.onclick = e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(i) })
-  let x0 = null, y0 = 0
-  stage.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY }, { passive: true })
-  stage.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(n + (dx < 0 ? 1 : -1)) }, { passive: true })
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wait() }, { threshold: .35 }).observe(stage)
-  document.addEventListener('visibilitychange', wait)
-  label()
+  // 横に払うと写真が変わる。押さえている間は止まり、離すとまた進む（マウスでも同じ）
+  const still = v => stage.classList.toggle('still', v)
+  stage.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button) return
+    down = { x: e.clientX, y: e.clientY }; clearTimeout(timer); req++
+    stage.setPointerCapture(e.pointerId)
+    holdT = setTimeout(() => still(true), HOLD)
+  })
+  const up = e => {
+    if (!down || !e.isPrimary) return
+    const dx = e.clientX - down.x, dy = e.clientY - down.y
+    down = null; clearTimeout(holdT); still(!on)
+    if (e.type === 'pointerup' && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(n + (dx < 0 ? 1 : -1))
+    else wait()
+  }
+  stage.addEventListener('pointerup', up)
+  stage.addEventListener('pointercancel', up)
+  stage.addEventListener('contextmenu', e => { if (down) e.preventDefault() })
+  stage.addEventListener('dragstart', e => e.preventDefault())
+  stage.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(n + (e.key === 'ArrowRight' ? 1 : -1)) }
+    if (e.key === ' ') { e.preventDefault(); on = !on; still(!on); wait() }
+  })
+  new IntersectionObserver(([e]) => { if (seen !== e.isIntersecting) { seen = e.isIntersecting; wait() } }, { threshold: .35 }).observe(stage)
+  document.addEventListener('visibilitychange', () => wait())
+  load(1)
 }
 
 // 押したときだけYouTubeを読み込む
