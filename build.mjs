@@ -6,6 +6,7 @@ const src = new URL('./src/', import.meta.url)
 fs.rmSync(out, { recursive: true, force: true })
 fs.mkdirSync(new URL('matsuri/', out), { recursive: true })
 fs.cpSync(new URL('img/', src), new URL('img/', out), { recursive: true })
+fs.cpSync(new URL('fonts/', src), new URL('fonts/', out), { recursive: true })
 for (const f of ['style.css', 'app.js']) fs.copyFileSync(new URL(f, src), new URL(f, out))
 fs.writeFileSync(new URL('.nojekyll', out), '')
 
@@ -30,6 +31,15 @@ const ext = 'target="_blank" rel="noopener"'
 
 const card = (v, note = '') => `<li class="v" data-f="${v.f}" data-y="${v.year}" data-d="${v.day}" data-s="${v.slot}"><a href="https://www.youtube.com/watch?v=${v.id}" data-yt="${v.id}" ${ext}><span class="th"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"><i>${v.dur}</i></span><b>${esc(v.label)}</b><small>${fname(F[v.f])} ${v.year}${v.day > 0 ? ` <span data-i="d${v.day}">${t['d' + v.day][0]}</span>` : ''}${note}</small></a></li>`
 
+// トップのスライドショー。並びと説明は data/photos.txt
+const photos = fs.readFileSync(new URL('./data/photos.txt', import.meta.url), 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#')).map(l => l.split('|').map(x => x.trim()))
+for (const [id] of photos) for (const x of ['', 'm', 't']) if (!fs.existsSync(new URL(`img/s/${id}${x}.jpg`, src))) throw Error(`写真がない ${id}${x}.jpg`)
+if (new Set(photos.map(p => p[0])).size !== photos.length) throw Error('写真番号の重複')
+const slides = () => `<section class="shashin" id="shashin"><h2>${T('sh_h')}</h2>
+<div class="stage" role="group" aria-roledescription="slideshow"><div class="ph on"><img class="bg" src="~/img/s/${photos[0][0]}t.jpg" alt=""><img class="fg" src="~/img/s/${photos[0][0]}.jpg" srcset="~/img/s/${photos[0][0]}m.jpg 900w, ~/img/s/${photos[0][0]}.jpg 1600w" sizes="100vw" alt="${esc(photos[0][1])}" loading="lazy"></div><div class="ph"><img class="bg" alt=""><img class="fg" alt=""></div></div>
+<div class="bar"><p class="cap"><b data-ja="${esc(photos[0][1])}" data-en="${esc(photos[0][2])}">${esc(photos[0][1])}</b><span dir="ltr"><i>1</i> / ${photos.length}</span></p><p class="ctl"><button type="button" class="btn line" data-go="-1">${T('sh_prev')}</button><button type="button" class="btn line" data-play>${T('sh_stop')}</button><button type="button" class="btn line" data-go="1">${T('sh_next')}</button></p></div>
+<div class="strip" dir="ltr">${photos.map(([id, ja, en], i) => `<a href="~/img/s/${id}.jpg" data-n="${id}" data-cj="${esc(ja)}" data-ce="${esc(en)}" aria-label="${i + 1}${ja ? ' ' + esc(ja) : ''}"${i ? '' : ' aria-current="true"'}><img src="~/img/s/${id}t.jpg" alt="" loading="lazy"></a>`).join('')}</div></section>`
+
 // 三日間の時刻表。home/videosは祭りを選べ、祭りページは固定
 function board({ fest, limit, list }) {
   const years = [...new Set(list.map(v => v.year))].sort().reverse()
@@ -51,7 +61,7 @@ function page(path, { title, desc, body, img = 'yu.jpg', cls = '' }) {
   fs.writeFileSync(new URL(path, out), fix(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">${site.proposal ? '<meta name="robots" content="noindex,nofollow">' : ''}<meta name="theme-color" content="#16213f">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">${url ? `<meta property="og:image" content="${url}img/${img}"><link rel="canonical" href="${url}${path === 'index.html' ? '' : path}">` : ''}<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="~/img/icon.jpg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Ma+Shan+Zheng&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"><link rel="stylesheet" href="~/style.css">
+<link rel="icon" href="~/img/icon.jpg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Ma+Shan+Zheng&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"><link rel="preload" href="~/fonts/kouzan.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="~/style.css">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: '遠州祭りOffice', sameAs: [links.youtube, links.instagram, links.tiktok] })}</script></head>
 <body class="${cls}">${site.proposal ? `<p class="teian">${T('teian')}</p>` : ''}<header class="top"><a class="brand" href="~/index.html"><img src="~/img/icon.jpg" alt="" width="40" height="40"><img class="moji" src="~/img/ensyu.png" alt="遠州" width="592" height="312"><span>祭り<i>Office</i></span></a><select id="lang" aria-label="Language">${langs.map(([l, n]) => `<option value="${l}">${n}</option>`).join('')}</select></header>
 <nav class="tabs">${nav.map(([h, k]) => `<a href="~/${h}"${(k === 'nav_f' ? path.startsWith('matsuri') : h === path) ? ' aria-current="page"' : ''}>${T(k)}</a>`).join('')}</nav>
@@ -66,6 +76,7 @@ page('index.html', { title: '遠州祭りOffice｜森町・袋井・掛川の祭
 <section class="hero">${['a', 'h', 'y', 'n'].map(s => `<img class="sky${s === 'y' ? ' on' : ''}" data-s="${s}" src="~/img/${{ a: 'asa', h: 'hiru', y: 'yu', n: 'yoru' }[s]}.jpg" alt="">`).join('')}
 <h1>${T('h1')}</h1><div class="say"><p>${T('lead')}</p><p class="acts"><a class="btn red" href="#jikoku">${T('find')}</a><a class="btn line" href="${links.youtube}" ${ext}>${T('ch')}</a></p></div>
 <div class="when" role="group">${['a', 'h', 'y', 'n'].map(s => `<button data-s="${s}" aria-pressed="${s === 'y'}">${T(s)}</button>`).join('')}</div></section>
+${slides()}
 <section class="miryoku"><h2>${T('mi_h')}</h2><ul>${[['0xfUMsnmHtA', 'asa', 'mi1'], ['wKzPpd2qdFg', 'neri', 'mi2'], ['50SheG7Ep24', 'maiko', 'mi3'], ['HBazwTAKYoE', 'tenno', 'mi4']].map(([id, im, k]) => `<li><a href="https://www.youtube.com/watch?v=${id}" data-yt="${id}" ${ext}><img src="~/img/${im}.jpg" alt="" loading="lazy"><span><b>${T(k)}</b><small>${fname(F[V[id].f])} ${V[id].year}</small></span></a></li>`).join('')}</ul></section>
 <section class="wrap" id="jikoku"><h2>${T('tt_h')}</h2><p class="lede">${T('tt_p')}</p>${board({ list: vids, limit: 8 })}<p><a class="more" href="~/videos.html">${T('all_v')}</a></p></section>
 <section class="wrap" id="matsuri"><h2>${T('fest_h')}</h2><p class="lede">${T('fest_p')}</p><ol class="fests">${festivals.filter(f => f.m).map(f => `<li class="${f.id}"><a href="~/matsuri/${f.id}.html"><img src="~/img/${f.id}.jpg" alt="" loading="lazy" style="object-position:${f.pos || '50% 50%'}"><span class="tx"><b>${fname(f)}</b><small>${place(f.place, f.placeEn)}</small><time>${f.date}</time></span></a></li>`).join('')}</ol></section>

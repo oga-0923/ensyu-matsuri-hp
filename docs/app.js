@@ -41,6 +41,40 @@ $$('.when button').forEach(b => b.onclick = () => {
   $$('.sky').forEach(i => i.classList.toggle('on', i.dataset.s === b.dataset.s))
 })
 
+// 写真のスライドショー。見えている間だけ自動で進む
+const show = $('.shashin')
+if (show) {
+  const links = $$('.strip a', show), strip = $('.strip', show), stage = $('.stage', show), cap = $('.cap b', show), play = $('[data-play]', show)
+  let layers = $$('.ph', show), n = 0, req = 0, timer, seen = false, on = !matchMedia('(prefers-reduced-motion:reduce)').matches
+  const set = (img, id) => { img.sizes = '100vw'; img.srcset = `img/s/${id}m.jpg 900w, img/s/${id}.jpg 1600w`; img.src = `img/s/${id}.jpg` }
+  const wait = () => { clearTimeout(timer); if (on && seen && !document.hidden) timer = setTimeout(() => go(n + 1), 4500) }
+  const go = async to => {
+    clearTimeout(timer)
+    const my = ++req, k = (to + links.length) % links.length, a = links[k], [cur, nxt] = layers, fg = $('.fg', nxt)
+    n = k
+    fg.loading = 'eager'; set(fg, a.dataset.n); $('.bg', nxt).src = `img/s/${a.dataset.n}t.jpg`
+    try { await fg.decode() } catch {}
+    if (my !== req) return
+    fg.alt = a.dataset.cj; cur.classList.remove('on'); nxt.classList.add('on'); layers = [nxt, cur]
+    cap.dataset.ja = a.dataset.cj; cap.dataset.en = a.dataset.ce; cap.textContent = lang === 'ja' || lang === 'zh' ? a.dataset.cj : a.dataset.ce
+    $('.cap i', show).textContent = k + 1
+    links.forEach(l => l.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true')
+    strip.scrollTo({ left: a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' })
+    set(new Image(), links[(k + 1) % links.length].dataset.n)
+    wait()
+  }
+  const label = () => { const s = $('span', play); s.dataset.i = on ? 'sh_stop' : 'sh_play'; s.textContent = D[lang][s.dataset.i] }
+  play.onclick = () => { on = !on; label(); wait() }
+  $$('[data-go]', show).forEach(b => b.onclick = () => go(n + +b.dataset.go))
+  links.forEach((a, i) => a.onclick = e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(i) })
+  let x0 = null, y0 = 0
+  stage.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY }, { passive: true })
+  stage.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(n + (dx < 0 ? 1 : -1)) }, { passive: true })
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wait() }, { threshold: .35 }).observe(stage)
+  document.addEventListener('visibilitychange', wait)
+  label()
+}
+
 // 押したときだけYouTubeを読み込む
 const dlg = $('#player')
 document.addEventListener('click', e => {
